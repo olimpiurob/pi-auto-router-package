@@ -1,0 +1,76 @@
+{
+  "enabled": true,
+  "notify": true,
+  "mode": "enforce",
+  "confirmHigh": false,
+  "strategy": "hybrid",
+  "classifier": {
+    "enabled": true,
+    "model": "openai-codex/gpt-5.5",
+    "thinking": "minimal",
+    "confidenceThreshold": 0.65,
+    "includeRecentMessages": 6,
+    "timeoutMs": 20000
+  },
+  "defaultProfile": "low",
+  "profiles": {
+    "low": {
+      "model": "openai-codex/gpt-5.5",
+      "thinking": "low"
+    },
+    "medium": {
+      "model": "openai-codex/gpt-5.5",
+      "thinking": "medium"
+    },
+    "high": {
+      "model": "openai-codex/gpt-5.5",
+      "thinking": "high"
+    }
+  },
+  "rules": {
+    "high": [
+      "architecture",
+      "design",
+      "migration",
+      "migrate",
+      "security",
+      "threat model",
+      "production",
+      "root cause",
+      "root-cause",
+      "race condition",
+      "deadlock",
+      "data loss",
+      "corruption",
+      "complex refactor",
+      "large refactor",
+      "plan",
+      "strategy",
+      "deeply",
+      "think hard",
+      {
+        "match": "\\b(drop|truncate|delete)\\b.*\\b(production|prod|database|db)\\b",
+        "regex": true,
+        "reason": "dangerous data operation"
+      }
+    ],
+    "medium": [
+      "debug",
+      "bug",
+      "failing test",
+      "tests fail",
+      "fix tests",
+      "docker",
+      "compose",
+      "container",
+      "refactor",
+      "multi-file",
+      "multiple files",
+      "implement",
+      "feature",
+      "investigate",
+      "trace",
+      "regression"
+    ]
+  }
+}

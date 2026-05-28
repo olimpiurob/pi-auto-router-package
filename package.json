@@ -1,0 +1,19 @@
+{
+  "name": "pi-auto-router",
+  "version": "0.1.0",
+  "description": "Automatic model and thinking-level router for Pi based on rules or an LLM classifier.",
+  "keywords": ["pi-package", "pi", "extension", "model-routing", "thinking"],
+  "license": "MIT",
+  "type": "module",
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "pi": {
+    "extensions": ["./extensions"]
+  },
+  "files": [
+    "extensions",
+    "README.md",
+    "auto-router.example.json"
+  ]
+}
